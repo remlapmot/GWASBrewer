@@ -9,3 +9,7 @@ fast_eigen_vals <- function(X) {
     .Call(`_GWASBrewer_fast_eigen_vals`, X)
 }
 
+hapsim_covariance <- function(cormat, probs, quants) {
+    .Call(`_GWASBrewer_hapsim_covariance`, cormat, probs, quants)
+}
+

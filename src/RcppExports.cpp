@@ -33,10 +33,24 @@ BEGIN_RCPP
     return rcpp_result_gen;
 END_RCPP
 }
+// hapsim_covariance
+Rcpp::NumericMatrix hapsim_covariance(const Rcpp::NumericMatrix& cormat, const Rcpp::NumericVector& probs, const Rcpp::NumericVector& quants);
+RcppExport SEXP _GWASBrewer_hapsim_covariance(SEXP cormatSEXP, SEXP probsSEXP, SEXP quantsSEXP) {
+BEGIN_RCPP
+    Rcpp::RObject rcpp_result_gen;
+    Rcpp::RNGScope rcpp_rngScope_gen;
+    Rcpp::traits::input_parameter< const Rcpp::NumericMatrix& >::type cormat(cormatSEXP);
+    Rcpp::traits::input_parameter< const Rcpp::NumericVector& >::type probs(probsSEXP);
+    Rcpp::traits::input_parameter< const Rcpp::NumericVector& >::type quants(quantsSEXP);
+    rcpp_result_gen = Rcpp::wrap(hapsim_covariance(cormat, probs, quants));
+    return rcpp_result_gen;
+END_RCPP
+}
 
 static const R_CallMethodDef CallEntries[] = {
     {"_GWASBrewer_fast_eigen", (DL_FUNC) &_GWASBrewer_fast_eigen, 1},
     {"_GWASBrewer_fast_eigen_vals", (DL_FUNC) &_GWASBrewer_fast_eigen_vals, 1},
+    {"_GWASBrewer_hapsim_covariance", (DL_FUNC) &_GWASBrewer_hapsim_covariance, 3},
     {NULL, NULL, 0}
 };
 
