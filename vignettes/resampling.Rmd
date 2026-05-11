@@ -93,7 +93,8 @@ We can also generate individual level data. For this we use the `resample_inddat
 + Genotypes and phenotypes
 + Phenotypes only
 
-`resample_inddata` uses the `hapsim` package to generate individual level data. 
+`resample_inddata` generates individual level data using a multivariate-normal
+approximation to the supplied LD pattern.
 The sample size argument, `N`, in `resample_inddata` can accept three types of input: scalar, vector, or data frame. These formats are the same as those used by `sim_mv`, so if `N` is a scalar or vector, `resample_inddata` will assume there is no sample overlap. This means that if we use `N = 10` with two traits, we will get out genotype information for 20 individuals, of which half have phenotype 1 information and half have phenotype 2 information. To specify sample overlap, we can use the data frame format. As a reminder, a sample size data frame should have columns named `trait_1`, ... `trait_[M]` and `N`. The `trait_[x]` columns will be interpreted as logicals and the `N` column should give the number of
 samples in each combination of studies.
 

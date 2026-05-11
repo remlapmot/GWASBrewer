@@ -23,16 +23,13 @@ Imports:
   Rcpp (>= 1.0.5)
 VignetteBuilder:
   knitr
-Suggests: 
+Suggests:
     DiagrammeR,
     knitr,
     ggplot2,
     rmarkdown,
-    hapsim,
     testthat (>= 3.0.0)
 Config/roxygen2/version: 8.0.0
 Config/testthat/edition: 3
 LazyDataCompression: xz
 LinkingTo: Rcpp, RcppArmadillo
-Remotes:
-    cran/hapsim

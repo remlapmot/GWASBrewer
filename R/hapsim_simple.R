@@ -47,9 +47,9 @@ R_LD_to_haplodat <- function(R_LD, af){
     Q <- stats::qnorm(P)
     Cm <- if (is.matrix(C)) C else as.matrix(C)
     V <- hapsim_covariance(Cm, as.numeric(P), as.numeric(Q))
-    if (!hapsim::checkpd(V)){
+    if (!checkpd(V)){
       warning("Coercing LD matrix to feasible values.\n")
-      V <- hapsim::makepd(V)
+      V <- makepd(V)
     }
     eV <- fast_eigen(V)
     return(list(freqs  = P, cor = C, cov = V, eCov = eV))

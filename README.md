@@ -39,9 +39,5 @@ or install without vignettes,
 devtools::install_github("jean997/GWASBrewer",  build_vignettes = FALSE)
 ```
 
-The vignettes require two packages that will not be installed automatically. 
-The "Simulating Data" vignette requires DiagrammeR (use `install.packages`).
-
-Generating individual level data using `resample_inddata` (see "Resampling and Rescaling..." vignette) requires the `hapsim` package. This 
-package was removed from CRAN in June 2025 but can be installed using `devtools::install_github("CRAN/hapsim")`. 
+The "Simulating Data" vignette requires DiagrammeR (use `install.packages`), which is not installed automatically.
 
